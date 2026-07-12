@@ -1,0 +1,1026 @@
+:root {
+  --bg-light: #f9f6f0;
+  --text-dark: #111111;
+  --gold-matte: #c5a880;
+  --text-muted: #777777;
+}
+html {
+  scroll-behavior: smooth; /* Défilement fluide [[2](https://gomakethings.com/articles/smooth-scrolling-links-with-only-css/), [4](https://theosoti.com/short/smooth-scroll/)] */
+  /* WAOOO EFFECT : Ajuste la valeur selon la hauteur exacte de ton menu */
+  scroll-padding-top: 120px;
+}
+
+/* MENU MIS À JOUR ET RESPONSIVE SMARTPHONE */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 5%;
+  position: sticky;
+  top: 0;
+  background: rgba(249, 246, 240, 0.95);
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* iPhone support */
+}
+
+nav a {
+  color: var(--text-dark);
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition:
+    color 0.4s ease,
+    opacity 0.4s ease;
+}
+
+nav:hover a {
+  opacity: 0.5;
+}
+nav a:hover {
+  color: var(--gold-matte);
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 20px 5%;
+  }
+  .logo {
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+  }
+  nav a {
+    margin-left: 15px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+}
+nav a:hover {
+  color: var(--gold-matte);
+}
+
+.hero-curator {
+  max-width: 800px;
+  margin: 80px auto 120px auto;
+  text-align: center;
+  padding: 0 40px;
+}
+.hero-curator .subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 5px;
+  color: var(--gold-matte);
+  margin-bottom: 25px;
+}
+.hero-curator h1 {
+  font-size: 2.4rem;
+  font-weight: 300;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.curated-feed {
+  padding: 0 10%;
+}
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 140px;
+  gap: 10%;
+}
+.row.reverse {
+  flex-direction: row-reverse;
+}
+.media-box {
+  flex: 1.2;
+  overflow: hidden;
+}
+.media-box {
+  overflow: hidden;
+  background: #fff;
+}
+.media-box img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); /* Transition ultra fluide */
+}
+.media-box:hover img {
+  transform: scale(1.03); /* Zoom subtil, très chic */
+}
+.media-box video {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.media-box:hover img {
+  transform: scale(1.02);
+}
+.story-text {
+  flex: 0.8;
+}
+.story-text span,
+.section-title span,
+.about-text span {
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: var(--gold-matte);
+  display: block;
+  margin-bottom: 15px;
+}
+.story-text h2,
+.section-title h2,
+.about-text h2 {
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0 0 20px 0;
+}
+.story-text p,
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* NEW: RÉALISATIONS SECTION */
+.projects-section {
+  padding: 100px 10%;
+  border-top: 1px solid rgba(197, 168, 128, 0.2);
+  text-align: center;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes x 2 lignes sur PC */
+  gap: 40px;
+  margin-top: 60px;
+}
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  } /* 2 colonnes sur tablette */
+}
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  } /* 1 colonne sur smartphone */
+}
+
+/* .project-item {
+  text-align: left;
+} */
+.project-item img,
+.project-item video {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  filter: grayscale(10%);
+  transition: 0.5s;
+  border: 1px solid rgba(197, 168, 128, 0.1);
+}
+.project-item:hover img,
+.project-item:hover video {
+  filter: grayscale(0%);
+  transform: translateY(-5px);
+}
+.project-item h3 {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 20px 0 5px 0;
+  font-style: italic;
+}
+.project-item p {
+  font-size: 0.85rem;
+  color: var(--gold-matte);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.about-section {
+  padding: 120px 10%;
+  border-top: 1px solid rgba(197, 168, 128, 0.2);
+}
+.about-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8%;
+}
+.about-img {
+  flex: 1;
+  border: 1px solid var(--gold-matte);
+  padding: 15px;
+}
+.about-img img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+.about-text {
+  flex: 1.2;
+}
+
+/* NEW: LUXURY FOOTER */
+footer {
+  background: #111111;
+  color: #ffffff;
+  text-align: center;
+  padding: 100px 10% 40px 10%;
+  border-top: 1px solid var(--gold-matte);
+}
+footer h3 {
+  font-family: "Didot", serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold-matte);
+  margin: 0 0 20px 0;
+  font-style: italic;
+}
+footer p {
+  color: #999;
+  font-size: 1.1rem;
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+}
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.btn-luxe {
+  border: 1px solid var(--gold-matte);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 15px 40px;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: 0.4s;
+}
+.btn-luxe:hover {
+  background: var(--gold-matte);
+  color: var(--text-dark);
+}
+.footer-bottom {
+  margin-top: 80px;
+  font-size: 0.75rem;
+  color: #555;
+  letter-spacing: 1px;
+}
+
+/* EFFET EFFET WAOOO DES DE DEFILEMENT */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* CALLIGRAPHIE ET APARTÉ ABOUT */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap");
+
+.brand-signature {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 3.5rem;
+  color: var(--gold-matte);
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+.about-detail-section {
+  padding: 60px 10%;
+  background: #fff;
+}
+.about-text-main {
+  max-width: 800px;
+  margin: 0 auto 80px auto;
+  text-align: center;
+}
+.about-text-main .lead {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+}
+.about-text-main p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.about-split-row {
+  display: flex;
+  align-items: center;
+  gap: 8%;
+  margin-top: 60px;
+}
+.split-img {
+  flex: 1;
+}
+.split-img img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border: 1px solid var(--gold-matte);
+  padding: 10px;
+}
+.split-text {
+  flex: 1.2;
+}
+.split-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  font-weight: 300;
+}
+
+/* PORTFOLIO GALLERY GRID & LIGHTBOX */
+.portfolio-gallery-section {
+  padding: 100px 10%;
+  border-top: 1px solid rgba(197, 168, 128, 0.2);
+  background: var(--bg-light);
+}
+.gallery-sub {
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: -10px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 50px;
+}
+.gallery-item {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  border: 1px solid rgba(197, 168, 128, 0.1);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    filter 0.6s;
+  filter: brightness(0.95);
+}
+.gallery-item:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+/* STRUCTURE DE LA LIGHTBOX (ZOOM PHOTO) */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(17, 17, 17, 0.95);
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.lightbox.show {
+  display: flex;
+  opacity: 1;
+}
+.lightbox-content {
+  max-width: 85%;
+  max-height: 85vh;
+  object-fit: contain;
+  transform: scale(0.95);
+  transition: transform 0.4s ease;
+  border: 1px solid var(--gold-matte);
+}
+.lightbox.show .lightbox-content {
+  transform: scale(1);
+}
+.lightbox-close {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 200;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.lightbox-close:hover {
+  color: var(--gold-matte);
+}
+
+/* BRANDS TRUST */
+.brands-section {
+  padding: 60px 10%;
+  text-align: center;
+  border-top: 1px solid rgba(197, 168, 128, 0.1);
+}
+.brands-section h3 {
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-matte);
+  margin-bottom: 40px;
+}
+.brands-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+.brand-logo {
+  max-height: 45px;
+  filter: grayscale(100%) contrast(80%);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+.brand-logo:hover {
+  filter: grayscale(0%) contrast(100%);
+  opacity: 1;
+}
+
+/* SECTION TARIFS LUXE */
+.tarifs-section {
+  padding: 100px 10%;
+  background: #fff;
+  border-top: 1px solid rgba(197, 168, 128, 0.2);
+}
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 60px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.price-card {
+  flex: 1;
+  background: var(--bg-light);
+  padding: 50px 40px;
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  text-align: left;
+  position: relative;
+  transition: 0.4s;
+}
+.price-card.highlight {
+  border: 1px solid var(--gold-matte);
+  background: #fbf9f4;
+}
+.price-card h3 {
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin: 0 0 10px 0;
+  font-style: italic;
+}
+.price-card .price {
+  font-size: 2.8rem;
+  font-family: "Didot", serif;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+.price-card .badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-matte);
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--gold-matte);
+  padding-bottom: 4px;
+}
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.price-card ul li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-left: 15px;
+  position: relative;
+}
+.price-card ul li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--gold-matte);
+}
+
+/* SUPPLÉMENTS LIST */
+.supplements-container {
+  max-width: 700px;
+  margin: 80px auto 0 auto;
+  border-top: 1px solid rgba(197, 168, 128, 0.3);
+  padding-top: 40px;
+}
+.supplements-container h3 {
+  font-size: 1.2rem;
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.supplements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.supp-item {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(197, 168, 128, 0.3);
+  font-size: 1rem;
+}
+.supp-item span {
+  color: var(--text-muted);
+}
+.supp-item strong {
+  color: var(--text-dark);
+  font-family: "Didot", serif;
+}
+
+/* TRAVAILLONS ENSEMBLE CTA */
+.cta-contact-section {
+  padding: 120px 10%;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  border-top: 1px solid var(--gold-matte);
+}
+.cta-contact-section h2 {
+  font-family: "Didot", serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-matte);
+  margin: 0 0 15px 0;
+}
+.cta-sub {
+  font-size: 1.1rem;
+  color: #ccc;
+  margin-bottom: 45px;
+  font-weight: 300;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* RESPONSIVE STRUCTURE */
+@media (max-width: 900px) {
+  .about-split-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pricing-grid {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-signature {
+    font-size: 2.5rem;
+  }
+}
+/* CALLIGRAPHIE ET APARTÉ ABOUT */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap");
+
+.brand-signature {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 3.5rem;
+  color: var(--gold-matte);
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+.about-detail-section {
+  padding: 60px 10%;
+  background: #fff;
+}
+.about-text-main {
+  max-width: 800px;
+  margin: 0 auto 80px auto;
+  text-align: center;
+}
+.about-text-main .lead {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+}
+.about-text-main p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.about-split-row {
+  display: flex;
+  align-items: center;
+  gap: 8%;
+  margin-top: 60px;
+}
+.split-img {
+  flex: 1;
+}
+.split-img img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border: 1px solid var(--gold-matte);
+  padding: 10px;
+}
+.split-text {
+  flex: 1.2;
+}
+.split-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  font-weight: 300;
+}
+
+/* PORTFOLIO GALLERY GRID & LIGHTBOX */
+.portfolio-gallery-section {
+  padding: 100px 10%;
+  border-top: 1px solid rgba(197, 168, 128, 0.2);
+  background: var(--bg-light);
+}
+.gallery-sub {
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: -10px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 50px;
+}
+.gallery-item {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  border: 1px solid rgba(197, 168, 128, 0.1);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    filter 0.6s;
+  filter: brightness(0.95);
+}
+.gallery-item:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+/* STRUCTURE DE LA LIGHTBOX (ZOOM PHOTO) */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(17, 17, 17, 0.95);
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.lightbox.show {
+  display: flex;
+  opacity: 1;
+}
+.lightbox-content {
+  max-width: 85%;
+  max-height: 85vh;
+  object-fit: contain;
+  transform: scale(0.95);
+  transition: transform 0.4s ease;
+  border: 1px solid var(--gold-matte);
+}
+.lightbox.show .lightbox-content {
+  transform: scale(1);
+}
+.lightbox-close {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 200;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.lightbox-close:hover {
+  color: var(--gold-matte);
+}
+
+/* BRANDS TRUST */
+.brands-section {
+  padding: 60px 10%;
+  text-align: center;
+  border-top: 1px solid rgba(197, 168, 128, 0.1);
+}
+.brands-section h3 {
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-matte);
+  margin-bottom: 40px;
+}
+.brands-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+.brand-logo {
+  max-height: 45px;
+  filter: grayscale(100%) contrast(80%);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+.brand-logo:hover {
+  filter: grayscale(0%) contrast(100%);
+  opacity: 1;
+}
+
+/* SECTION TARIFS LUXE */
+.tarifs-section {
+  padding: 100px 10%;
+  background: #fff;
+  border-top: 1px solid rgba(197, 168, 128, 0.2);
+}
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 60px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.price-card {
+  flex: 1;
+  background: var(--bg-light);
+  padding: 50px 40px;
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  text-align: left;
+  position: relative;
+  transition: 0.4s;
+}
+.price-card.highlight {
+  border: 1px solid var(--gold-matte);
+  background: #fbf9f4;
+}
+.price-card h3 {
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin: 0 0 10px 0;
+  font-style: italic;
+}
+.price-card .price {
+  font-size: 2.8rem;
+  font-family: "Didot", serif;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+.price-card .badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-matte);
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--gold-matte);
+  padding-bottom: 4px;
+}
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.price-card ul li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-left: 15px;
+  position: relative;
+}
+.price-card ul li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--gold-matte);
+}
+
+/* SUPPLÉMENTS LIST */
+.supplements-container {
+  max-width: 700px;
+  margin: 80px auto 0 auto;
+  border-top: 1px solid rgba(197, 168, 128, 0.3);
+  padding-top: 40px;
+}
+.supplements-container h3 {
+  font-size: 1.2rem;
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 30px;
+}
+.supplements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.supp-item {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(197, 168, 128, 0.3);
+  font-size: 1rem;
+}
+.supp-item span {
+  color: var(--text-muted);
+}
+.supp-item strong {
+  color: var(--text-dark);
+  font-family: "Didot", serif;
+}
+
+/* TRAVAILLONS ENSEMBLE CTA */
+.cta-contact-section {
+  padding: 120px 10%;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  border-top: 1px solid var(--gold-matte);
+}
+.cta-contact-section h2 {
+  font-family: "Didot", serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-matte);
+  margin: 0 0 15px 0;
+}
+.cta-sub {
+  font-size: 1.1rem;
+  color: #ccc;
+  margin-bottom: 45px;
+  font-weight: 300;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* RESPONSIVE STRUCTURE */
+@media (max-width: 900px) {
+  .about-split-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pricing-grid {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-signature {
+    font-size: 2.5rem;
+  }
+}
+.stats-section {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 120px 10%;
+  background-color: #ffffff; /* Fond blanc épuré pour faire ressortir l'or */
+  border-top: 1px solid rgba(197, 168, 128, 0.15);
+  border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+  flex-wrap: wrap;
+}
+
+/* Le Cadran Circulaire Fini */
+.stat-dial {
+  flex: 1;
+  min-width: 240px;
+  max-width: 280px;
+  display: flex;
+  justify-content: center;
+}
+
+.dial-ring {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 168, 128, 0.25); /* Anneau or mat très fin */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #fdfcf9; /* Léger relief ivoire à l'intérieur */
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Effet Waaoo au survol du cadran */
+.stat-dial:hover .dial-ring {
+  border-color: var(--gold-matte);
+  box-shadow: 0 15px 35px rgba(197, 168, 128, 0.08);
+  transform: translateY(-5px);
+}
+
+.dial-content {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Le Chiffre Stylisé */
+.stat-number {
+  font-family: "Didot", "Playfair Display", serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: var(--text-dark);
+  display: block;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+/* Le Texte d'accompagnement */
+.stat-label {
+  font-family: "Garamond", serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold-matte);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Responsive Téléphone */
+@media (max-width: 768px) {
+  .stats-section {
+    gap: 40px;
+    padding: 80px 5%;
+  }
+  .dial-ring {
+    width: 200px;
+    height: 200px;
+  }
+  .stat-number {
+    font-size: 2.6rem;
+  }
+}
