@@ -1024,3 +1024,83 @@ footer p {
     font-size: 2.6rem;
   }
 }
+/* --- CODE DE BASE DESKTOP (À inclure/vérifier) --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+}
+.burger-icon {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+.burger-icon span {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  transition: 0.3s;
+}
+
+/* --- MINI MEDIA QUERY RESPONSIVE (Écrans < 768px) --- */
+@media screen and (max-width: 768px) {
+  /* 1. Menu Hamburger 100% CSS */
+  .burger-icon {
+    display: flex;
+    z-index: 1000;
+  }
+  nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  }
+  nav a {
+    margin: 15px 0;
+    text-align: center;
+  }
+  /* Déclenchement à l'activation de la checkbox */
+  #burger-toggle:checked ~ nav {
+    display: flex;
+  }
+  #burger-toggle:checked ~ .burger-icon span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  #burger-toggle:checked ~ .burger-icon span:nth-child(2) {
+    opacity: 0;
+  }
+  #burger-toggle:checked ~ .burger-icon span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+
+  /* 2. Flexbox & Grid réactifs pour tout le site */
+  .row,
+  .about-split-row {
+    flex-direction: column !important;
+  }
+  .gallery-grid,
+  .pricing-grid,
+  .brands-grid,
+  .stats-section {
+    grid-template-columns: 1fr !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
