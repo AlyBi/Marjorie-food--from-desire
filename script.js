@@ -38,3 +38,19 @@ lightbox.addEventListener("click", (e) => {
     closeLightbox();
   }
 });
+// Afficher/Masquer le bouton selon le scroll
+document.addEventListener("DOMContentLoaded", () => {
+  const scrollBtn = document.getElementById("scroll-to-top");
+  if (scrollBtn) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 200) {
+        // S'affiche après 200px de scroll [3]
+        scrollBtn.style.opacity = "1";
+        scrollBtn.style.pointerEvents = "auto";
+      } else {
+        scrollBtn.style.opacity = "0";
+        scrollBtn.style.pointerEvents = "none";
+      }
+    });
+  }
+});
